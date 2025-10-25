@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wedding Invitation</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: url('cover.jpg') center/cover no-repeat;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      color: #2f2f2f;
+      overflow: hidden;
+      animation: fadeIn 1.8s ease-in-out;
+      transition: opacity 0.8s ease;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 600;
+      color: #3a3a3a;
+      margin-bottom: 5px;
+      letter-spacing: 1px;
+      animation: slideDown 1.5s ease;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      color: #555;
+      margin-bottom: 25px;
+      animation: fadeIn 2s ease;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      color: #3d3d3d;
+      margin-bottom: 25px;
+      animation: slideUp 1.5s ease;
+    }
+
+    .tamu {
+      font-size: 1rem;
+      color: #2f2f2f;
+      margin-bottom: 40px;
+      background: rgba(255, 255, 255, 0.4);
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-weight: 500;
+      backdrop-filter: blur(3px);
+      animation: fadeIn 2s ease;
+    }
+
+    a.btn {
+      background: rgba(240, 240, 240, 0.7);
+      color: #333;
+      text-decoration: none;
+      padding: 12px 38px;
+      border-radius: 40px;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: all 0.4s ease;
+      border: 1px solid rgba(0,0,0,0.15);
+      animation: fadeIn 2s ease;
+    }
+
+    a.btn:hover {
+      background: rgba(255, 255, 255, 0.9);
+      transform: scale(1.05);
+    }
+
+    audio {
+      display: none;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 480px) {
+      h2 { font-size: 2rem; }
+      h1 { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <h2></h2>
+  <div class="subtitle">WEDDING INVITATION</div>
+  <h1>Dimas & Risa</h1>
+  <div class="tamu" id="namaTamu">Kepada Yth.</div>
+  <a id="bukaUndangan" class="btn" href="#">Buka Undangan</a>
+
+  <audio id="musik" src="musik.mp3" preload="auto" loop></audio>
+
+  <script>
+    // Ambil nama dari URL
+    const params = new URLSearchParams(window.location.search);
+    const nama = params.get("nama");
+    const namaEl = document.getElementById("namaTamu");
+    if (nama) {
+      namaEl.textContent = `Kepada Yth. ${decodeURIComponent(nama)}`;
+    }
+
+    // Link ke halaman undangan Canva
+    const linkCanva = "https://raifanazwa.my.canva.site/marinikah";
+    const bukaBtn = document.getElementById("bukaUndangan");
+    const musik = document.getElementById("musik");
+
+    // Saat tombol diklik
+    bukaBtn.addEventListener("click", async (e) => {
+      e.preventDefault();
+
+      try {
+        await musik.play(); // mainkan musik
+        console.log("Musik mulai diputar 🎵");
+      } catch (err) {
+        console.log("Autoplay diblokir:", err);
+      }
+
+      // efek transisi halus sebelum pindah
+      document.body.style.opacity = "0";
+      setTimeout(() => {
+        window.location.href = linkCanva;
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
